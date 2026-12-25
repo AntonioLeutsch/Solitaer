@@ -1,4 +1,5 @@
 // Kartenvorderseiten als HTML + eigene SVG-Symbole. Die Optik kommt aus styles.css.
+import { DOG_SYMBOLS, DOGS } from './dogs';
 import { rankOf, suitOf } from './game';
 
 export const DESIGNS = [
@@ -6,6 +7,7 @@ export const DESIGNS = [
   { id: 'klar', name: 'Klar' },
   { id: 'nacht', name: 'Nacht' },
   { id: 'botanik', name: 'Botanik' },
+  { id: 'hunde', name: 'Hunde' },
 ] as const;
 
 export type DesignId = (typeof DESIGNS)[number]['id'];
@@ -22,8 +24,10 @@ export const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" style="position:a
 <symbol id="s-diamond" viewBox="0 0 100 100"><path d="M50 3C62 21 74 36 89 50 74 64 62 79 50 97 38 79 26 64 11 50 26 36 38 21 50 3z"/></symbol>
 <symbol id="s-club" viewBox="0 0 100 100"><path d="M50 5c-12 0-21 9-21 21 0 6 2 10 5 14-2-1-5-2-8-2-12 0-21 9-21 21s9 21 21 21c8 0 15-4 19-11-1 13-4 21-10 27h30c-6-6-9-14-10-27 4 7 11 11 19 11 12 0 21-9 21-21s-9-21-21-21c-3 0-6 1-8 2 3-4 5-8 5-14 0-12-9-21-21-21z"/></symbol>
 <symbol id="e-11" viewBox="0 0 100 100"><path d="M78 8C50 14 30 36 26 66l-10 24 6 3 10-21c26-2 46-24 46-64zM36 62c6-18 18-32 32-42C56 34 46 48 36 62z"/></symbol>
+<symbol id="h-cap" viewBox="0 0 100 100"><path d="M10 74c0-28 18-40 40-40s36 12 38 34l8 6v10H10zM62 36C66 18 78 8 94 6 92 22 82 34 68 40z"/></symbol>
 <symbol id="e-12" viewBox="0 0 100 100"><path d="M10 74l6-40 20 20 14-36 14 36 20-20 6 40zM12 80h76v10H12z"/><circle cx="16" cy="27" r="7"/><circle cx="50" cy="11" r="7"/><circle cx="84" cy="27" r="7"/></symbol>
 <symbol id="e-13" viewBox="0 0 100 100"><path d="M46 2h8v9h9v8h-9v8c8-9 36-10 38 12 1 14-12 24-20 34H28C20 63 7 53 8 39c2-22 30-21 38-12v-8h-9v-8h9zM26 79h48v7H26zm0 11h48v7H26z"/></symbol>
+${DOG_SYMBOLS}
 </svg>`;
 
 const use = (ref: string, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#${ref}"/></svg>`;
@@ -50,7 +54,11 @@ export function faceHTML(id: number, design: DesignId): string {
   const corner = `<div class="corner"><b>${LABELS[rank - 1]}</b>${use(suit)}</div>`;
   let body: string;
 
-  if (design === 'klar') {
+  if (design === 'hunde') {
+    const dog = use(`d-${DOGS[suitOf(id)]}`, 'dog');
+    // Bildkarten tragen Kappe (B), Diadem (D) oder Krone (K)
+    body = rank > 10 ? `<div class="court">${use(rank === 11 ? 'h-cap' : `e-${rank}`, 'hat')}${dog}</div>` : `<div class="big">${dog}</div>`;
+  } else if (design === 'klar') {
     body = `<div class="big">${use(rank > 10 ? `e-${rank}` : suit)}</div>`;
   } else if (rank > 10) {
     body = `<div class="court">${use(`e-${rank}`, 'emblem')}${use(suit, 'mini')}</div>`;

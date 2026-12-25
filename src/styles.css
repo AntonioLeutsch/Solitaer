@@ -200,6 +200,16 @@ button:disabled { opacity: 0.35; cursor: default; }
     radial-gradient(ellipse 50% 30% at 50% 50%, #6f9a70 0 98%, transparent 100%) 11cqw 11cqw / 22cqw 22cqw, #24463a;
 }
 
+/* Design: Hunde */
+[data-design='hunde'] { --suit-red: #c0392b; --suit-black: #2a1c16; }
+[data-design='hunde'] .face { background: #fff8ec; }
+[data-design='hunde'] .corner b { font-weight: 800; }
+[data-design='hunde'] .big .dog { width: 84cqw; height: 84cqw; }
+[data-design='hunde'] .court { left: 7cqw; right: 7cqw; bottom: 7cqw; gap: 2cqw; background: #f7dfae; border-color: #c4862b; }
+[data-design='hunde'] .court .hat { width: 30cqw; height: 26cqw; color: #a86a12; }
+[data-design='hunde'] .court .dog { width: 64cqw; height: 64cqw; }
+[data-design='hunde'] .back { border: 4cqw solid #fff8ec; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f6ead8' transform='rotate(-20 20 20)'%3E%3Cellipse cx='20' cy='26' rx='8' ry='7'/%3E%3Ccircle cx='9' cy='18' r='3.6'/%3E%3Ccircle cx='16' cy='11' r='3.8'/%3E%3Ccircle cx='25' cy='11' r='3.8'/%3E%3Ccircle cx='31' cy='18' r='3.6'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 30cqw 30cqw, #2f6f7e; }
+
 /* ---------- Dialoge ---------- */
 dialog {
   margin: auto;
@@ -234,6 +244,7 @@ input[type='checkbox']:checked::after { translate: 20px 0; }
 input[type='range'] { width: 45%; accent-color: var(--accent); }
 
 #designs, .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#designs { grid-template-columns: repeat(3, 1fr); }
 #designs label, .swatches label { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; border: 2px solid transparent; border-radius: 12px; font-size: 12px; cursor: pointer; }
 label:has(input[type='radio']:checked) { border-color: var(--accent); }
 label:has(input:focus-visible) { outline: 2px solid #fff; }
