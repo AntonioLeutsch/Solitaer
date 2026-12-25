@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de" data-table="gruen">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b3d29" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Solitär" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Solitär</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="status">
+        <span class="stat">Zeit <b id="time">0:00</b></span>
+        <span class="stat">Punkte <b id="score">0</b></span>
+        <span class="stat">Züge <b id="moves">0</b></span>
+      </header>
+
+      <main id="board" data-design="klassik"></main>
+
+      <button id="finish" hidden>Fertig ablegen</button>
+      <div id="toast" role="status"></div>
+
+      <nav class="toolbar">
+        <button id="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg><span>Neu</span></button>
+        <button id="undo"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6" /></svg><span>Zurück</span></button>
+        <button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.7 1.2 1.4 1.3 2.1h4.4c.1-.7.5-1.4 1.3-2.1A6 6 0 0 0 12 3z" /></svg><span>Tipp</span></button>
+        <button id="open-settings"><svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h4m4 0h8" /><circle cx="16" cy="7" r="2.2" /><circle cx="10" cy="17" r="2.2" /></svg><span>Optionen</span></button>
+      </nav>
+    </div>
+
+    <dialog id="new-dialog">
+      <form method="dialog">
+        <h2>Neues Spiel?</h2>
+        <p>Das laufende Spiel wird beendet.</p>
+        <button class="primary" value="new">Neue Karten</button>
+        <button value="replay">Gleiches Spiel nochmal</button>
+        <button value="cancel">Weiterspielen</button>
+      </form>
+    </dialog>
+
+    <dialog id="win-dialog">
+      <form method="dialog">
+        <h2>Gewonnen! 🎉</h2>
+        <p id="win-text"></p>
+        <button class="primary" value="new">Nächstes Spiel</button>
+        <button value="close">Schließen</button>
+      </form>
+    </dialog>
+
+    <dialog id="settings-dialog">
+      <header>
+        <h2>Optionen</h2>
+        <form method="dialog"><button class="primary">Fertig</button></form>
+      </header>
+      <form id="settings-form">
+        <h3>Kartendesign</h3>
+        <div id="designs"></div>
+
+        <h3>Tisch</h3>
+        <div class="swatches">
+          <label><input type="radio" name="table" value="gruen" /><span data-table="gruen"></span>Filz</label>
+          <label><input type="radio" name="table" value="blau" /><span data-table="blau"></span>Ozean</label>
+          <label><input type="radio" name="table" value="rot" /><span data-table="rot"></span>Bordeaux</label>
+          <label><input type="radio" name="table" value="graphit" /><span data-table="graphit"></span>Graphit</label>
+        </div>
+
+        <h3>Spiel</h3>
+        <div class="row">
+          <span>Karten ziehen</span>
+          <span class="segmented">
+            <label><input type="radio" name="drawCount" value="1" /><span>1</span></label>
+            <label><input type="radio" name="drawCount" value="3" /><span>3</span></label>
+          </span>
+        </div>
+        <label class="row">Linkshänder-Modus<input type="checkbox" name="leftHanded" /></label>
+        <label class="row">Vierfarbiges Blatt<input type="checkbox" name="fourColor" /></label>
+        <label class="row">Am Ende automatisch ablegen<input type="checkbox" name="autoFinish" /></label>
+        <label class="row">Zeit und Punkte anzeigen<input type="checkbox" name="showStats" /></label>
+
+        <h3>Ton</h3>
+        <label class="row">Soundeffekte<input type="checkbox" name="sound" /></label>
+        <label class="row">Lautstärke<input type="range" name="volume" min="0.1" max="1" step="0.1" /></label>
+        <label class="row" id="vibration-row">Vibration<input type="checkbox" name="vibration" /></label>
+
+        <h3>Statistik</h3>
+        <dl id="stats"></dl>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
